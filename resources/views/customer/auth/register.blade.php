@@ -1,0 +1,1694 @@
+@extends('homenew.template.layout')
+
+@section('title', 'Create Account')
+
+@section('content')
+
+{{-- Modern Registration Wizard --}}
+<div class="reg-hero">
+    <div class="reg-hero-content">
+        <h1>Join Asra Circle</h1>
+        <p>Create your account in just a few steps</p>
+    </div>
+</div>
+
+<section class="reg-section">
+    <div class="reg-container">
+
+        {{-- Progress Steps --}}
+        <div class="steps-nav">
+            <div class="step-item active" data-step="1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Account</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Personal</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Address</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="4">
+                <div class="step-circle">4</div>
+                <span class="step-label">Preferences</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="5">
+                <div class="step-circle">5</div>
+                <span class="step-label">Medical</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="6">
+                <div class="step-circle">6</div>
+                <span class="step-label">Review</span>
+            </div>
+        </div>
+
+        <form action="{{ route('register') }}" method="POST" id="registerForm" enctype="multipart/form-data" novalidate>
+            @csrf
+
+            {{-- Step 1: Account Information --}}
+            <div class="step-panel active" id="step-1">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">👤</div> -->
+                    <h2>Account Information</h2>
+                    <p>Let's start with your basic login details</p>
+                </div>
+
+                <div class="form-grid two-col">
+                    <div class="floating-field">
+                        <input type="text" name="name" id="name" class="form-input" placeholder=" " value="{{ old('name') }}" required>
+                        <label for="name">Full Name <span class="req">*</span></label>
+                        <!-- <span class="field-icon">👤</span> -->
+                        <span class="error-msg" id="error-name"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="nick_name" id="nick_name" class="form-input" placeholder=" " value="{{ old('nick_name') }}">
+                        <label for="nick_name">Nick Name</label>
+                        <!-- <span class="field-icon">✨</span> -->
+                        <span class="error-msg" id="error-nick_name"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="email" name="email" id="email" class="form-input" placeholder=" " value="{{ old('email') }}" required>
+                        <label for="email">Email Address <span class="req">*</span></label>
+                        <!-- <span class="field-icon">📧</span> -->
+                        <span class="error-msg" id="error-email"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="tel" name="phone" id="phone" class="form-input" placeholder=" " value="{{ old('phone') }}" required>
+                        <label for="phone">Phone Number <span class="req">*</span></label>
+                        <!-- <span class="field-icon">📱</span> -->
+                        <span class="error-msg" id="error-phone"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="password" name="password" id="password" class="form-input" placeholder=" " required>
+                        <label for="password">Password <span class="req">*</span></label>
+                         <span class="field-icon toggle-password" onclick="togglePassword('password')">👁️</span> 
+                        <span class="error-msg" id="error-password"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="password" name="password_confirmation" id="password_confirmation" class="form-input" placeholder=" " required>
+                        <label for="password_confirmation">Confirm Password <span class="req">*</span></label>
+                        <span class="field-icon toggle-password" onclick="togglePassword('password_confirmation')">👁️</span>
+                        <span class="error-msg" id="error-password_confirmation"></span>
+                    </div>
+                </div>
+
+                <div class="password-strength" id="password-strength">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strength-fill"></div>
+                    </div>
+                    <span class="strength-text" id="strength-text">Enter password</span>
+                </div>
+
+                <div class="password-hints">
+                    <span id="hint-length">✓ At least 6 characters</span>
+                    <span id="hint-upper">✓ One uppercase letter</span>
+                    <span id="hint-number">✓ One number</span>
+                    <span id="hint-special">✓ One special character</span>
+                </div>
+            </div>
+
+            {{-- Step 2: Personal Details --}}
+            <div class="step-panel" id="step-2">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">🧑‍💼</div> -->
+                    <h2>Personal Details</h2>
+                    <p>Tell us a bit more about yourself</p>
+                </div>
+
+                <div class="form-grid two-col">
+                    <div class="floating-field select-field">
+                        <select name="gender" id="gender" class="form-input" required>
+                            <option value="" disabled {{ old('gender') ? '' : 'selected' }}></option>
+                            <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Male</option>
+                            <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Female</option>
+                            <option value="other" {{ old('gender') == 'other' ? 'selected' : '' }}>Other</option>
+                            <option value="prefer_not_to_say" {{ old('gender') == 'prefer_not_to_say' ? 'selected' : '' }}>Prefer not to say</option>
+                        </select>
+                        <label for="gender">Gender<span class="req">*</span></label>
+                        <!-- <span class="field-icon">⚧</span> -->
+                        <span class="error-msg" id="error-gender"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="date" name="dob" id="dob" class="form-input" placeholder=" " value="{{ old('dob') }}" required>
+                        <label for="dob">Date of Birth<span class="req">*</span></label>
+                        <!-- <span class="field-icon">🎂</span> -->
+                        <span class="error-msg" id="error-dob"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="number" name="age" id="age" class="form-input" placeholder=" " value="{{ old('age') }}" required>
+                        <label for="age">Age<span class="req">*</span></label>
+                        <!-- <span class="field-icon">🔢</span> -->
+                        <span class="error-msg" id="error-age"></span>
+                    </div>
+
+                    <div class="floating-field select-field">
+                        <select name="preferred_contact" id="preferred_contact" class="form-input">
+                            <option value="" disabled {{ old('preferred_contact') ? '' : 'selected' }}></option>
+                            <option value="phone" {{ old('preferred_contact') == 'phone' ? 'selected' : '' }}>Phone</option>
+                            <option value="email" {{ old('preferred_contact') == 'email' ? 'selected' : '' }}>Email</option>
+                            <option value="whatsapp" {{ old('preferred_contact') == 'whatsapp' ? 'selected' : '' }}>WhatsApp</option>
+                        </select>
+                        <label for="preferred_contact">Preferred Contact</label>
+                        <!-- <span class="field-icon">📞</span> -->
+                        <span class="error-msg" id="error-preferred_contact"></span>
+                    </div>
+                </div>
+
+                <div class="upload-field">
+                    <label class="upload-label">
+                        <input type="file" name="profile_photo" id="profile_photo" class="upload-input" accept="image/*" onchange="previewImage(this)">
+                        <div class="upload-box" id="upload-box">
+                            <div class="upload-preview" id="upload-preview">
+                                <!-- <span class="upload-icon">📷</span> -->
+                                <span class="upload-text">Drop your photo here or click to browse</span>
+                                <span class="upload-hint">JPG, PNG up to 2MB</span>
+                            </div>
+                            <img id="preview-img" class="preview-img" style="display:none;">
+                            <button type="button" class="remove-img" id="remove-img" onclick="removeImage()" style="display:none;">✕</button>
+                        </div>
+                    </label>
+                    <span class="error-msg" id="error-profile_photo"></span>
+                </div>
+            </div>
+
+            {{-- Step 3: Address --}}
+            <div class="step-panel" id="step-3">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">🏠</div> -->
+                    <h2>Address Details</h2>
+                    <p>Where are you located?</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="floating-field full-width">
+                        <input type="text" name="address_line1" id="address_line1" class="form-input" placeholder=" " value="{{ old('address_line1') }}">
+                        <label for="address_line1">Address Line 1</label>
+                        <!-- <span class="field-icon">🏠</span> -->
+                        <span class="error-msg" id="error-address_line1"></span>
+                    </div>
+
+                    <div class="floating-field full-width">
+                        <input type="text" name="address_line2" id="address_line2" class="form-input" placeholder=" " value="{{ old('address_line2') }}">
+                        <label for="address_line2">Address Line 2 (Optional)</label>
+                        <!-- <span class="field-icon">🏢</span> -->
+                        <span class="error-msg" id="error-address_line2"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="city" id="city" class="form-input" placeholder=" " value="{{ old('city') }}">
+                        <label for="city">City</label>
+                        <!-- <span class="field-icon">🌆</span> -->
+                        <span class="error-msg" id="error-city"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="state" id="state" class="form-input" placeholder=" " value="{{ old('state') }}">
+                        <label for="state">State</label>
+                        <!-- <span class="field-icon">🗺️</span> -->
+                        <span class="error-msg" id="error-state"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="country" id="country" class="form-input" placeholder=" " value="{{ old('country') }}">
+                        <label for="country">Country</label>
+                        <!-- <span class="field-icon">🌍</span> -->
+                        <span class="error-msg" id="error-country"></span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Step 4: Therapy Preferences --}}
+            <div class="step-panel" id="step-4">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">🎯</div> -->
+                    <h2>Therapy Preferences</h2>
+                    <p>Help us match you with the right therapist</p>
+                </div>
+
+                <div class="form-grid two-col">
+                    <div class="floating-field">
+                        <input type="text" name="looking_for" id="looking_for" class="form-input" placeholder=" " value="{{ old('looking_for') }}">
+                        <label for="looking_for">What are you looking for?</label>
+                        <!-- <span class="field-icon">🔍</span> -->
+                        <span class="error-msg" id="error-looking_for"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="concerns" id="concerns" class="form-input" placeholder=" " value="{{ old('concerns') }}">
+                        <label for="concerns">Concerns</label>
+                        <!-- <span class="field-icon">💭</span> -->
+                        <span class="error-msg" id="error-concerns"></span>
+                    </div>
+
+                    <div class="floating-field select-field">
+                        <select name="therapist_gender" id="therapist_gender" class="form-input">
+                            <option value="" disabled {{ old('therapist_gender') ? '' : 'selected' }}></option>
+                            <option value="male" {{ old('therapist_gender') == 'male' ? 'selected' : '' }}>Male</option>
+                            <option value="female" {{ old('therapist_gender') == 'female' ? 'selected' : '' }}>Female</option>
+                            <option value="any" {{ old('therapist_gender') == 'any' ? 'selected' : '' }}>Any</option>
+                        </select>
+                        <label for="therapist_gender">Therapist Gender Preference</label>
+                        <!-- <span class="field-icon">⚧</span> -->
+                        <span class="error-msg" id="error-therapist_gender"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="therapist_lang" id="therapist_lang" class="form-input" placeholder=" " value="{{ old('therapist_lang') }}">
+                        <label for="therapist_lang">Preferred Language</label>
+                        <!-- <span class="field-icon">🗣️</span> -->
+                        <span class="error-msg" id="error-therapist_lang"></span>
+                    </div>
+
+                    <div class="floating-field select-field">
+                        <select name="preferred_session_mode" id="preferred_session_mode" class="form-input">
+                            <option value="" disabled {{ old('preferred_session_mode') ? '' : 'selected' }}></option>
+                            <option value="online" {{ old('preferred_session_mode') == 'online' ? 'selected' : '' }}>Online</option>
+                            <option value="offline" {{ old('preferred_session_mode') == 'offline' ? 'selected' : '' }}>In-Person</option>
+                            <option value="both" {{ old('preferred_session_mode') == 'both' ? 'selected' : '' }}>Both</option>
+                        </select>
+                        <label for="preferred_session_mode">Session Mode</label>
+                        <!-- <span class="field-icon">💻</span> -->
+                        <span class="error-msg" id="error-preferred_session_mode"></span>
+                    </div>
+
+                    <div class="floating-field select-field">
+                        <select name="online_method" id="online_method" class="form-input" required>
+                            <option value="" disabled {{ old('online_method') ? '' : 'selected' }}></option>
+                            <option value="Yes" {{ old('online_method') == 'YEs' ? 'selected' : '' }}>Yes</option>
+                            <option value="No" {{ old('online_method') == 'No' ? 'selected' : '' }}>No</option>
+                        </select>
+                        <label for="online_method">Online Method<span class="req">*</span></label>
+                        <!-- <span class="field-icon">📹</span> -->
+                        <span class="error-msg" id="error-online_method"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="text" name="budget" id="budget" class="form-input" placeholder=" " value="{{ old('budget') }}" required>
+                        <label for="budget">Budget (per session)<span class="req">*</span></label>
+                        <!-- <span class="field-icon">💰</span> -->
+                        <span class="error-msg" id="error-budget"></span>
+                    </div>
+
+                   <div class="floating-field select-field">
+                        <select name="preferred_days" id="preferred_days" class="form-input">
+                            <option value="" selected disabled></option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                            <option value="All Days">All Days</option>
+                        </select>
+
+                        <label for="preferred_days">Preferred Days</label>
+                        <!-- <span class="field-icon">📅</span> -->
+                        <span class="error-msg" id="error-preferred_days"></span>
+                    </div>
+                </div>
+
+               <div class="floating-field select-field full-width">
+                    <select name="time_slot" id="time_slot" class="form-input">
+                        <option value="" selected disabled></option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Evening">Evening</option>
+                        <option value="Night">Night</option>
+                    </select>
+
+                    <label for="time_slot">Preferred Time Slot</label>
+                    <!-- <span class="field-icon">⏰</span> -->
+                    <span class="error-msg" id="error-time_slot"></span>
+                </div>
+            </div>
+
+            {{-- Step 5: Medical & Emergency --}}
+            <div class="step-panel" id="step-5">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">🏥</div> -->
+                    <h2>Medical History & Emergency</h2>
+                    <p>Your safety is our priority</p>
+                </div>
+
+                <div class="form-section-title">Medical & Therapy History</div>
+
+                <div class="floating-field full-width textarea-field">
+                    <textarea name="current_medications" id="current_medications" class="form-input" placeholder=" " rows="3">{{ old('current_medications') }}</textarea>
+                    <label for="current_medications">Current Medications (if any)</label>
+                    <!-- <span class="field-icon">💊</span> -->
+                    <span class="error-msg" id="error-current_medications"></span>
+                </div>
+
+                <div class="floating-field full-width textarea-field">
+                    <textarea name="prev_therapy_details" id="prev_therapy_details" class="form-input" placeholder=" " rows="3">{{ old('prev_therapy_details') }}</textarea>
+                    <label for="prev_therapy_details">Previous Therapy Details</label>
+                    <!-- <span class="field-icon">📝</span> -->
+                    <span class="error-msg" id="error-prev_therapy_details"></span>
+                </div>
+
+                <div class="floating-field full-width textarea-field">
+                    <textarea name="prev_therapy_experience" id="prev_therapy_experience" class="form-input" placeholder=" " rows="3">{{ old('prev_therapy_experience') }}</textarea>
+                    <label for="prev_therapy_experience">Previous Therapy Experience</label>
+                    <!-- <span class="field-icon">⭐</span> -->
+                    <span class="error-msg" id="error-prev_therapy_experience"></span>
+                </div>
+
+                <div class="form-section-title" style="margin-top: 30px;">Emergency Contact</div>
+
+                <div class="form-grid two-col">
+                    <div class="floating-field">
+                        <input type="text" name="emergency_name" id="emergency_name" class="form-input" placeholder=" " value="{{ old('emergency_name') }}">
+                        <label for="emergency_name">Emergency Contact Name</label>
+                        <!-- <span class="field-icon">👤</span> -->
+                        <span class="error-msg" id="error-emergency_name"></span>
+                    </div>
+
+                    <div class="floating-field">
+                        <input type="tel" name="emergency_phone" id="emergency_phone" class="form-input" placeholder=" " value="{{ old('emergency_phone') }}">
+                        <label for="emergency_phone">Emergency Phone</label>
+                        <!-- <span class="field-icon">🚨</span> -->
+                        <span class="error-msg" id="error-emergency_phone"></span>
+                    </div>
+                </div>
+
+                <div class="floating-field">
+                    <input type="text" name="emergency_relation" id="emergency_relation" class="form-input" placeholder=" " value="{{ old('emergency_relation') }}">
+                    <label for="emergency_relation">Relation</label>
+                    <!-- <span class="field-icon">🔗</span> -->
+                    <span class="error-msg" id="error-emergency_relation"></span>
+                </div>
+            </div>
+
+            {{-- Step 6: Review & Submit --}}
+            <div class="step-panel" id="step-6">
+                <div class="panel-header">
+                    <!-- <div class="panel-icon">✅</div> -->
+                    <h2>Review & Submit</h2>
+                    <p>Double-check your information before creating your account</p>
+                </div>
+
+                <div class="review-grid" id="review-content">
+                    {{-- Filled dynamically by JS --}}
+                </div>
+
+                <div class="terms-field">
+                    <label class="checkbox-modern" id="terms-label">
+                        <input type="checkbox" name="terms" id="terms" value="1" {{ old('terms') ? 'checked' : '' }}>
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span class="req">*</span></span>
+                    </label>
+                    <span class="error-msg" id="error-terms"></span>
+                </div>
+            </div>
+
+            {{-- Navigation Buttons --}}
+            <div class="form-nav">
+                <button type="button" class="btn btn-secondary" id="btn-prev" onclick="changeStep(-1)" style="display:none;">
+                    ← Previous
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-next" onclick="changeStep(1)">
+                    Next Step →
+                </button>
+                <button type="submit" class="btn btn-success" id="btn-submit" style="display:none;">
+                    ✨ Create Account
+                </button>
+            </div>
+
+        </form>
+
+        <div class="auth-footer-modern">
+            <p>Already have an account? <a href="{{ route('login') }}">Sign in to your account</a></p>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===== ROOT & RESET ===== */
+.reg-hero {
+    background: linear-gradient(135deg, #1a5f3f 0%, #2e7d32 30%, #4caf50 70%, #81c784 100%);
+    padding: 60px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.reg-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+    animation: bgMove 20s linear infinite;
+}
+@keyframes bgMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(20px, 20px); }
+}
+.reg-hero-content {
+    position: relative;
+    z-index: 1;
+}
+.reg-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    letter-spacing: -0.5px;
+}
+.reg-hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+}
+
+/* ===== CONTAINER ===== */
+.reg-section {
+    padding: 0 20px 60px;
+    background: linear-gradient(180deg, #f8faf8 0%, #f0f7f0 100%);
+    min-height: 100vh;
+}
+.reg-container {
+    max-width: 900px;
+    margin: -40px auto 0;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== STEPS NAVIGATION ===== */
+.steps-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+    gap: 0;
+}
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+}
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e8f5e9;
+    color: #81c784;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid #e8f5e9;
+}
+.step-item.active .step-circle,
+.step-item.completed .step-circle {
+    background: #4caf50;
+    color: #fff;
+    border-color: #4caf50;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+.step-item.completed .step-circle::after {
+    content: '✓';
+}
+.step-item.completed .step-circle {
+    font-size: 0;
+}
+.step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9e9e9e;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+.step-item.active .step-label,
+.step-item.completed .step-label {
+    color: #2e7d32;
+}
+.step-line {
+    width: 40px;
+    height: 3px;
+    background: #e8f5e9;
+    margin: 0 4px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    transition: all 0.4s;
+}
+.step-line.completed {
+    background: #4caf50;
+}
+
+@media (max-width: 768px) {
+    .steps-nav {
+        padding: 16px 10px;
+    }
+    .step-label {
+        display: none;
+    }
+    .step-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    .step-line {
+        width: 20px;
+        margin-bottom: 0;
+    }
+}
+
+/* ===== STEP PANELS ===== */
+.step-panel {
+    display: none;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    animation: panelIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.step-panel.active {
+    display: block;
+}
+@keyframes panelIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.panel-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+.panel-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.panel-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+.panel-header p {
+    color: #78909c;
+    font-size: 15px;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.form-grid.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 640px) {
+    .form-grid.two-col {
+        grid-template-columns: 1fr;
+    }
+    .step-panel {
+        padding: 24px 20px;
+    }
+}
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ===== FLOATING FIELDS ===== */
+.floating-field {
+    position: relative;
+}
+.floating-field .form-input {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    border: 2.5px solid #e0e7e0;
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fafbfa;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    box-sizing: border-box;
+    color: #2c3e2c;
+}
+.floating-field .form-input:hover {
+    border-color: #c8e6c9;
+    background: #f5f9f5;
+}
+.floating-field .form-input:focus {
+    border-color: #4caf50;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.08), 0 4px 12px rgba(76, 175, 80, 0.05);
+}
+.floating-field label {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #90a4ae;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    padding: 0 4px;
+    font-weight: 500;
+}
+.floating-field .form-input:focus + label,
+.floating-field .form-input:not(:placeholder-shown) + label {
+    top: 0;
+    left: 16px;
+    transform: translateY(-50%) scale(0.85);
+    color: #4caf50;
+    font-weight: 700;
+    background: #fff;
+}
+.floating-field .form-input:focus + label {
+    color: #2e7d32;
+}
+
+/* Textarea specific */
+.textarea-field .form-input {
+    padding-top: 20px;
+    padding-bottom: 16px;
+    min-height: 100px;
+    resize: vertical;
+}
+.textarea-field label {
+    top: 24px;
+    transform: translateY(0);
+}
+.textarea-field .form-input:focus + label,
+.textarea-field .form-input:not(:placeholder-shown) + label {
+    top: 0;
+    transform: translateY(-50%) scale(0.85);
+}
+
+/* Select specific */
+.select-field .form-input {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239e9e9e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+.select-field select option:first-child {
+    display: none;
+}
+.select-field label {
+    top: 50%;
+}
+.select-field .form-input:focus + label,
+.select-field .form-input:valid + label {
+    top: 0;
+    left: 16px;
+    transform: translateY(-50%) scale(0.85);
+    background: #fff;
+    color: #4caf50;
+    font-weight: 700;
+}
+
+/* Field Icons */
+.field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    opacity: 0.6;
+    transition: all 0.3s;
+    pointer-events: none;
+}
+.textarea-field .field-icon {
+    top: 24px;
+    transform: none;
+}
+.floating-field .form-input:focus ~ .field-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+.textarea-field .form-input:focus ~ .field-icon {
+    transform: scale(1.1);
+}
+.toggle-password {
+    pointer-events: all;
+    cursor: pointer;
+    opacity: 0.5;
+}
+.toggle-password:hover {
+    opacity: 1;
+}
+
+/* Error States */
+.floating-field.has-error .form-input {
+    border-color: #ef5350;
+    background: #fff5f5;
+}
+.floating-field.has-error label {
+    color: #ef5350 !important;
+}
+.terms-field.has-error .checkbox-modern .checkmark {
+    border-color: #ef5350;
+    background: #fff5f5;
+}
+.terms-field.has-error .checkbox-modern .checkbox-text {
+    color: #ef5350;
+}
+.error-msg {
+    display: block;
+    font-size: 12px;
+    color: #ef5350;
+    margin-top: 6px;
+    margin-left: 4px;
+    font-weight: 600;
+    min-height: 18px;
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+.req {
+    color: #ef5350;
+}
+
+/* ===== PASSWORD STRENGTH ===== */
+.password-strength {
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+.strength-bar {
+    height: 6px;
+    background: #e8f5e9;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.strength-fill.weak { width: 25%; background: #ef5350; }
+.strength-fill.fair { width: 50%; background: #ffa726; }
+.strength-fill.good { width: 75%; background: #ffee58; }
+.strength-fill.strong { width: 100%; background: #66bb6a; }
+.strength-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #78909c;
+}
+.strength-text.weak { color: #ef5350; }
+.strength-text.fair { color: #ffa726; }
+.strength-text.good { color: #fbc02d; }
+.strength-text.strong { color: #66bb6a; }
+
+.password-hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 8px;
+}
+.password-hints span {
+    font-size: 12px;
+    color: #b0bec5;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+.password-hints span.valid {
+    color: #66bb6a;
+    font-weight: 700;
+}
+.password-hints span.valid::before {
+    content: '✓ ';
+}
+
+/* ===== FILE UPLOAD ===== */
+.upload-field {
+    margin-top: 20px;
+}
+.upload-input {
+    display: none;
+}
+.upload-box {
+    border: 2.5px dashed #c8e6c9;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    background: #fafbfa;
+    overflow: hidden;
+}
+.upload-box:hover {
+    border-color: #4caf50;
+    background: #f1f8f1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(76, 175, 80, 0.08);
+}
+.upload-box.has-image {
+    border-style: solid;
+    border-color: #4caf50;
+    padding: 0;
+    height: 200px;
+}
+.upload-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+}
+.upload-text {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #546e54;
+    margin-bottom: 6px;
+}
+.upload-hint {
+    display: block;
+    font-size: 13px;
+    color: #90a4ae;
+}
+.preview-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+.remove-img {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(239, 83, 80, 0.9);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 5;
+}
+.remove-img:hover {
+    transform: scale(1.1);
+    background: #e53935;
+}
+
+/* ===== FORM SECTION TITLE ===== */
+.form-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2e7d32;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e8f5e9;
+}
+
+/* ===== CHECKBOX MODERN ===== */
+.terms-field {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f8faf8;
+    border-radius: 14px;
+    border: 2px solid #e8f5e9;
+    transition: all 0.3s;
+}
+.terms-field:hover {
+    border-color: #c8e6c9;
+}
+.checkbox-modern {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+}
+.checkbox-modern input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.checkmark {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border: 2.5px solid #c8e6c9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    margin-top: 1px;
+}
+.checkbox-modern input:checked + .checkmark {
+    background: #4caf50;
+    border-color: #4caf50;
+}
+.checkbox-modern input:checked + .checkmark::after {
+    content: '✓';
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+.checkbox-modern input:focus + .checkmark {
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
+}
+.checkbox-text {
+    font-size: 14px;
+    color: #546e54;
+    line-height: 1.5;
+    font-weight: 500;
+}
+.checkbox-text a {
+    color: #2e7d32;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid #c8e6c9;
+    transition: all 0.2s;
+}
+.checkbox-text a:hover {
+    border-bottom-color: #2e7d32;
+}
+
+/* ===== REVIEW PANEL ===== */
+.review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+.review-item {
+    background: #f8faf8;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1.5px solid #e8f5e9;
+    transition: all 0.3s;
+}
+.review-item:hover {
+    border-color: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.06);
+}
+.review-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #81c784;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+.review-value {
+    font-size: 14px;
+    color: #2c3e2c;
+    font-weight: 600;
+    word-break: break-word;
+}
+.review-value.empty {
+    color: #b0bec5;
+    font-style: italic;
+}
+.review-edit {
+    float: right;
+    font-size: 11px;
+    color: #4caf50;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.review-edit:hover {
+    text-decoration: underline;
+}
+@media (max-width: 640px) {
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== BUTTONS ===== */
+.form-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    gap: 16px;
+ }
+/* .btn {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.btn:active {
+    transform: translateY(0);
+}
+.btn-primary {
+    background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+    color: #fff;
+    margin-left: auto;
+}
+.btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+.btn-secondary {
+    background: #fff;
+    color: #546e54;
+    border: 2px solid #e8f5e9;
+}
+.btn-secondary:hover {
+    background: #f1f8f1;
+    border-color: #c8e6c9;
+}
+.btn-success {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+    color: #fff;
+    margin-left: auto;
+    font-size: 16px;
+    padding: 16px 40px;
+}
+.btn-success:hover {
+    box-shadow: 0 8px 24px rgba(67, 160, 71, 0.35);
+} */
+
+/* ===== FOOTER ===== */
+.auth-footer-modern {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e8f5e9;
+}
+.auth-footer-modern p {
+    color: #78909c;
+    font-size: 15px;
+    font-weight: 500;
+}
+.auth-footer-modern a {
+    color: #2e7d32;
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+}
+.auth-footer-modern a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #4caf50;
+    transition: width 0.3s;
+}
+.auth-footer-modern a:hover::after {
+    width: 100%;
+}
+
+/* ===== LOADING STATE ===== */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    left: 50%;
+    top: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f8f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #c8e6c9;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #81c784;
+}
+</style>
+
+<script>
+(function() {
+    let currentStep = 1;
+    const totalSteps = 6;
+
+    // ===== VALIDATION RULES =====
+    const validators = {
+        name: {
+            required: true,
+            min: 2,
+            max: 100,
+            pattern: /^[a-zA-Z\s]+$/,
+            msg: 'Please enter a valid full name (letters only, min 2 chars)'
+        },
+        email: {
+            required: true,
+            pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            msg: 'Please enter a valid email address'
+        },
+        phone: {
+            required: true,
+            pattern: /^[\+]?[\d\s\-\(\)]{10,20}$/,
+            msg: 'Please enter a valid phone number (min 10 digits)'
+        },
+        budget: {
+            required: true,
+            pattern: /^\d+(\.\d{1,2})?$/,
+            msg: 'Please enter a valid budget (numbers only)'
+        },
+        password: {
+            required: true,
+            min: 6,
+            msg: 'Password must be at least 6 characters'
+        },
+        password_confirmation: {
+            required: true,
+            match: 'password',
+            msg: 'Passwords do not match'
+        },
+        nick_name: {
+            max: 50,
+            msg: 'Nick name must be under 50 characters'
+        },
+        age: {
+            validate: (value) => {
+                const age = parseInt(value, 10);
+                return age >= 10 && age <= 120;
+            },
+            msg: 'Age must be between 10 and 120'
+        },
+        dob: {
+            validate: (value) => {
+        const dob = new Date(value);
+        const today = new Date();
+
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+
+        if (
+            monthDiff < 0 ||
+            (monthDiff === 0 && today.getDate() < dob.getDate())
+        ) {
+            age--;
+        }
+
+        return age >= 18;
+    },
+            msg: 'You must be at least 18 years old'
+        },
+        emergency_phone: {
+            pattern: /^[\+]?[\d\s\-\(\)]{10,20}$/,
+            msg: 'Please enter a valid emergency phone number'
+        }
+    };
+
+    // ===== DOM ELEMENTS =====
+    const form = document.getElementById('registerForm');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSubmit = document.getElementById('btn-submit');
+
+    // ===== STEP NAVIGATION =====
+    window.changeStep = function(direction) {
+        if (direction > 0 && !validateStep(currentStep)) {
+            shakePanel();
+            return;
+        }
+
+        const newStep = currentStep + direction;
+        if (newStep < 1 || newStep > totalSteps) return;
+
+        // Hide current
+        document.getElementById('step-' + currentStep).classList.remove('active');
+        document.querySelector('.step-item[data-step="' + currentStep + '"]').classList.remove('active');
+        if (direction > 0) {
+            document.querySelector('.step-item[data-step="' + currentStep + '"]').classList.add('completed');
+            const lines = document.querySelectorAll('.step-line');
+            if (lines[currentStep - 1]) lines[currentStep - 1].classList.add('completed');
+        }
+
+        currentStep = newStep;
+
+        // Show new
+        document.getElementById('step-' + currentStep).classList.add('active');
+        document.querySelector('.step-item[data-step="' + currentStep + '"]').classList.add('active');
+
+        // Update buttons
+        btnPrev.style.display = currentStep === 1 ? 'none' : 'inline-flex';
+        if (currentStep === totalSteps) {
+            btnNext.style.display = 'none';
+            btnSubmit.style.display = 'inline-flex';
+            buildReview();
+        } else {
+            btnNext.style.display = 'inline-flex';
+            btnSubmit.style.display = 'none';
+        }
+
+        // Scroll to top of form
+        document.querySelector('.reg-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function shakePanel() {
+        const panel = document.getElementById('step-' + currentStep);
+        panel.style.animation = 'none';
+        panel.offsetHeight; // trigger reflow
+        panel.style.animation = 'panelIn 0.5s, shake 0.4s';
+    }
+
+    // ===== VALIDATION =====
+    function validateStep(step) {
+        let valid = true;
+        const panel = document.getElementById('step-' + step);
+        const inputs = panel.querySelectorAll('input, select, textarea');
+
+        inputs.forEach(input => {
+            const name = input.name;
+            if (!name) return;
+            const rule = validators[name];
+            if (!rule && !input.required && input.value === '') return;
+
+            const errorEl = document.getElementById('error-' + name);
+            const fieldEl = input.closest('.floating-field') || input.closest('.terms-field') || input.closest('.upload-field');
+            let error = '';
+
+            // Required check
+            if ((rule && rule.required) || input.required) {
+                if (!input.value.trim()) {
+                    error = rule && rule.msg ? rule.msg : 'This field is required';
+                }
+            }
+
+            // Pattern check
+            if (!error && rule && rule.pattern && input.value) {
+                if (!rule.pattern.test(input.value)) {
+                    error = rule.msg;
+                }
+            }
+
+            // Min length
+            if (!error && rule && rule.min && input.value.length < rule.min) {
+                error = rule.msg;
+            }
+
+            // Max length
+            if (!error && rule && rule.max && input.value.length > rule.max) {
+                error = rule.msg;
+            }
+
+            // Match check
+            if (!error && rule && rule.match) {
+                const matchVal = document.querySelector('[name="' + rule.match + '"]').value;
+                if (input.value !== matchVal) {
+                    error = rule.msg;
+                }
+            }
+
+            // Specific: DOB must be in past
+            if (!error && name === 'dob' && input.value) {
+                const dob = new Date(input.value);
+                const today = new Date();
+                if (dob >= today) {
+                    error = 'Date of birth must be in the past';
+                }
+            }
+
+            // ADD THIS
+            if (!error && rule && typeof rule.validate === 'function' && input.value) {
+                if (!rule.validate(input.value)) {
+                    error = rule.msg;
+                }
+            }
+
+            if (error) {
+                valid = false;
+                if (errorEl) errorEl.textContent = error;
+                if (fieldEl) fieldEl.classList.add('has-error');
+            } else {
+                if (errorEl) errorEl.textContent = '';
+                if (fieldEl) fieldEl.classList.remove('has-error');
+            }
+        });
+
+        // Terms checkbox validation (Step 6 only)
+        if (step === 6) {
+            const termsInput = document.getElementById('terms');
+            const termsError = document.getElementById('error-terms');
+            const termsField = document.getElementById('terms-label')?.closest('.terms-field');
+            if (termsInput && !termsInput.checked) {
+                valid = false;
+                if (termsError) termsError.textContent = 'You must agree to the Terms of Service and Privacy Policy';
+                if (termsField) termsField.classList.add('has-error');
+            } else {
+                if (termsError) termsError.textContent = '';
+                if (termsField) termsField.classList.remove('has-error');
+            }
+        }
+
+        return valid;
+    }
+
+    // Real-time validation
+    document.querySelectorAll('.form-input').forEach(input => {
+        input.addEventListener('blur', function() {
+            const name = this.name;
+            const rule = validators[name];
+            if (!rule && !this.required) return;
+
+            const errorEl = document.getElementById('error-' + name);
+            const fieldEl = this.closest('.floating-field');
+            let error = '';
+
+            if ((rule && rule.required) || this.required) {
+                if (!this.value.trim()) {
+                    error = rule && rule.msg ? rule.msg : 'This field is required';
+                }
+            }
+            if (!error && rule && rule.pattern && this.value) {
+                if (!rule.pattern.test(this.value)) error = rule.msg;
+            }
+            if (!error && rule && rule.min && this.value.length < rule.min) error = rule.msg;
+            if (!error && rule && rule.max && this.value.length > rule.max) error = rule.msg;
+            if (!error && rule && rule.match) {
+                const matchVal = document.querySelector('[name="' + rule.match + '"]').value;
+                if (this.value !== matchVal) error = rule.msg;
+            }
+            if (!error && name === 'dob' && this.value) {
+                const dob = new Date(this.value);
+                const today = new Date();
+                if (dob >= today) error = 'Date of birth must be in the past';
+            }
+
+            if (error) {
+                if (errorEl) errorEl.textContent = error;
+                if (fieldEl) fieldEl.classList.add('has-error');
+            } else {
+                if (errorEl) errorEl.textContent = '';
+                if (fieldEl) fieldEl.classList.remove('has-error');
+            }
+        });
+
+        input.addEventListener('input', function() {
+            const fieldEl = this.closest('.floating-field');
+            if (fieldEl) fieldEl.classList.remove('has-error');
+            const errorEl = document.getElementById('error-' + this.name);
+            if (errorEl) errorEl.textContent = '';
+        });
+    });
+
+    // Terms checkbox real-time validation
+    document.getElementById('terms')?.addEventListener('change', function() {
+        const termsError = document.getElementById('error-terms');
+        const termsField = document.getElementById('terms-label')?.closest('.terms-field');
+        if (this.checked) {
+            if (termsError) termsError.textContent = '';
+            if (termsField) termsField.classList.remove('has-error');
+        }
+    });
+
+    // ===== PASSWORD STRENGTH =====
+    const passwordInput = document.getElementById('password');
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function() {
+            const val = this.value;
+            const fill = document.getElementById('strength-fill');
+            const text = document.getElementById('strength-text');
+
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 10) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            // Update hints
+            document.getElementById('hint-length').classList.toggle('valid', val.length >= 6);
+            document.getElementById('hint-upper').classList.toggle('valid', /[A-Z]/.test(val));
+            document.getElementById('hint-number').classList.toggle('valid', /[0-9]/.test(val));
+            document.getElementById('hint-special').classList.toggle('valid', /[^A-Za-z0-9]/.test(val));
+
+            fill.className = 'strength-fill';
+            text.className = 'strength-text';
+
+            if (val.length === 0) {
+                text.textContent = 'Enter password';
+            } else if (score <= 2) {
+                fill.classList.add('weak');
+                text.classList.add('weak');
+                text.textContent = 'Weak password';
+            } else if (score === 3) {
+                fill.classList.add('fair');
+                text.classList.add('fair');
+                text.textContent = 'Fair password';
+            } else if (score === 4) {
+                fill.classList.add('good');
+                text.classList.add('good');
+                text.textContent = 'Good password';
+            } else {
+                fill.classList.add('strong');
+                text.classList.add('strong');
+                text.textContent = 'Strong password! 💪';
+            }
+        });
+    }
+
+    // ===== TOGGLE PASSWORD =====
+    window.togglePassword = function(id) {
+        const input = document.getElementById(id);
+        const icon = input.nextElementSibling.nextElementSibling;
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈';
+        } else {
+            input.type = 'password';
+            icon.textContent = '👁️';
+        }
+    };
+
+    // ===== IMAGE PREVIEW =====
+    window.previewImage = function(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        // Validate size (2MB)
+        if (file.size > 2 * 1024 * 1024) {
+            document.getElementById('error-profile_photo').textContent = 'Image must be under 2MB';
+            input.value = '';
+            return;
+        }
+        // Validate type
+        if (!file.type.startsWith('image/')) {
+            document.getElementById('error-profile_photo').textContent = 'Please upload an image file';
+            input.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('preview-img');
+            const box = document.getElementById('upload-box');
+            const removeBtn = document.getElementById('remove-img');
+            const defaultPreview = document.getElementById('upload-preview');
+
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+            removeBtn.style.display = 'flex';
+            defaultPreview.style.display = 'none';
+            box.classList.add('has-image');
+            document.getElementById('error-profile_photo').textContent = '';
+        };
+        reader.readAsDataURL(file);
+    };
+
+    window.removeImage = function() {
+        const input = document.getElementById('profile_photo');
+        const preview = document.getElementById('preview-img');
+        const box = document.getElementById('upload-box');
+        const removeBtn = document.getElementById('remove-img');
+        const defaultPreview = document.getElementById('upload-preview');
+
+        input.value = '';
+        preview.src = '';
+        preview.style.display = 'none';
+        removeBtn.style.display = 'none';
+        defaultPreview.style.display = 'block';
+        box.classList.remove('has-image');
+    };
+
+    // ===== BUILD REVIEW =====
+    function buildReview() {
+        const container = document.getElementById('review-content');
+        const fields = [
+            { name: 'name', label: 'Full Name' },
+            { name: 'nick_name', label: 'Nick Name' },
+            { name: 'email', label: 'Email' },
+            { name: 'phone', label: 'Phone' },
+            { name: 'gender', label: 'Gender' },
+            { name: 'dob', label: 'Date of Birth' },
+            { name: 'age', label: 'Age' },
+            { name: 'preferred_contact', label: 'Preferred Contact' },
+            { name: 'address_line1', label: 'Address Line 1' },
+            { name: 'address_line2', label: 'Address Line 2' },
+            { name: 'city', label: 'City' },
+            { name: 'state', label: 'State' },
+            { name: 'country', label: 'Country' },
+            { name: 'looking_for', label: 'Looking For' },
+            { name: 'concerns', label: 'Concerns' },
+            { name: 'therapist_gender', label: 'Therapist Gender' },
+            { name: 'therapist_lang', label: 'Therapist Language' },
+            { name: 'preferred_session_mode', label: 'Session Mode' },
+            { name: 'online_method', label: 'Online Method' },
+            { name: 'budget', label: 'Budget' },
+            { name: 'preferred_days', label: 'Preferred Days' },
+            { name: 'time_slot', label: 'Time Slot' },
+            { name: 'current_medications', label: 'Current Medications' },
+            { name: 'prev_therapy_details', label: 'Previous Therapy' },
+            { name: 'prev_therapy_experience', label: 'Therapy Experience' },
+            { name: 'emergency_name', label: 'Emergency Name' },
+            { name: 'emergency_phone', label: 'Emergency Phone' },
+            { name: 'emergency_relation', label: 'Emergency Relation' },
+        ];
+
+        let html = '';
+        fields.forEach(f => {
+            const input = document.querySelector('[name="' + f.name + '"]');
+            let val = input ? input.value : '';
+            if (input && input.type === 'file') {
+                val = input.files.length > 0 ? input.files[0].name : 'No file selected';
+            }
+            const isEmpty = !val || val === 'No file selected';
+            html += `
+                <div class="review-item">
+                    <div class="review-label">${f.label} <span class="review-edit" onclick="goToField('${f.name}')">Edit</span></div>
+                    <div class="review-value ${isEmpty ? 'empty' : ''}">${val || '—'}</div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    window.goToField = function(name) {
+        for (let i = 1; i <= totalSteps; i++) {
+            const panel = document.getElementById('step-' + i);
+            if (panel.querySelector('[name="' + name + '"]')) {
+                document.querySelectorAll('.step-item').forEach((item, idx) => {
+                    item.classList.remove('active', 'completed');
+                    if (idx + 1 === i) item.classList.add('active');
+                });
+                document.querySelectorAll('.step-line').forEach(line => line.classList.remove('completed'));
+                document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+
+                currentStep = i;
+                document.getElementById('step-' + i).classList.add('active');
+                btnPrev.style.display = i === 1 ? 'none' : 'inline-flex';
+                btnNext.style.display = 'inline-flex';
+                btnSubmit.style.display = 'none';
+
+                setTimeout(() => {
+                    const el = document.querySelector('[name="' + name + '"]');
+                    if (el) {
+                        el.focus();
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        el.closest('.floating-field')?.classList.add('has-error');
+                        setTimeout(() => el.closest('.floating-field')?.classList.remove('has-error'), 1000);
+                    }
+                }, 100);
+                break;
+            }
+        }
+    };
+
+    // ===== FORM SUBMIT =====
+    form.addEventListener('submit', function(e) {
+        if (!validateStep(currentStep)) {
+            e.preventDefault();
+            shakePanel();
+            return; 
+        }
+        btnSubmit.classList.add('btn-loading');
+        btnSubmit.disabled = true;
+    });
+
+    // ===== AGE AUTO-CALCULATE FROM DOB =====
+    const dobInput = document.getElementById('dob');
+    const ageInput = document.getElementById('age');
+    if (dobInput && ageInput) {
+        dobInput.addEventListener('change', function() {
+            if (this.value && !ageInput.value) {
+                const dob = new Date(this.value);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const m = today.getMonth() - dob.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+                if (age > 0 && age < 120) ageInput.value = age;
+            }
+        });
+    }
+
+})();
+</script>
+
+@endsection
